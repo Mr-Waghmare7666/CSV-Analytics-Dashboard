@@ -170,7 +170,7 @@ def infer_column_groups(df: pd.DataFrame) -> tuple[list[str], list[str], list[st
     for col in working.columns:
         if col in working.select_dtypes(include=["number"]).columns:
             continue
-        parsed = pd.to_datetime(working[col], errors="coerce", infer_datetime_format=True)
+        parsed = pd.to_datetime(working[col], errors="coerce")
         non_null = working[col].notna().sum()
         if non_null > 0 and parsed.notna().sum() / non_null >= 0.8:
             datetime_cols.append(col)
